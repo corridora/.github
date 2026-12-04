@@ -1,33 +1,45 @@
 # Corridora
 
-**Clarity from Chaos.**
+**Troubleshoot from browser to backend. Keep the investigation together.**
 
-Corridora is an OpenTelemetry-native, full-stack observability platform that connects client, server, system, and network telemetry. We help teams follow requests from the browser through services and infrastructure, bring traces, logs, and metrics into context, and investigate issues with AI-assisted guidance.
+Corridora is building an OpenTelemetry-native observability platform for investigating application performance and reliability. It brings backend traces, logs, and metrics together with browser real user monitoring (RUM) and operational events, so teams can connect an affected request to the services and infrastructure involved.
 
-Built on open standards, Corridora keeps telemetry portable and helps teams see their systems as one connected story.
+Shared investigation **Threads** preserve selected evidence, queries, findings, and open questions. Teammates and AI agents can use that context to continue an investigation and record what changed and whether the system recovered.
 
-[Learn more and sign up for preview updates](https://corridora.com)
+Use existing OpenTelemetry instrumentation to send telemetry directly over OTLP or through a Collector. Browser-to-backend correlation depends on instrumentation and trace-context propagation.
 
-## Public projects
+[Learn about Corridora and get Preview updates](https://corridora.com)
 
-### Freebin
+## Browser performance testing
 
-[**Freebin**](https://github.com/corridora/freebin) helps developers debug webhooks and integrations by capturing, inspecting, replaying, and forwarding HTTP requests. It includes a web app, CLI, MCP integration, and VS Code extension.
+**Cross Browser Test (CBT)** runs controlled page loads and scripted journeys in real browsers. Reports bring together performance measurements, request waterfalls, screenshots, filmstrips, and console output, with saved results for comparison across runs.
+
+CBT is built on **Telescope by Cloudflare**. It complements RUM: CBT measures a controlled test, while RUM observes visits from real users.
+
+[Explore CBT](https://app.corridora.ai/cbt) · [View an illustrative demo](https://app.corridora.ai/cbt/demo)
+
+## Freebin
+
+[**Freebin**](https://freebin.org) captures HTTP requests for debugging webhooks and integrations. Inspect incoming traffic, replay requests, configure forwarding and conditional responses, and collaborate through shared bins.
+
+Use the web app, CLI, REST API, MCP integration, or VS Code extension.
 
 [Try Freebin](https://freebin.org)
 
-### Instrumented sample applications
+## Connect an existing service
 
-Explore browser journeys, traces, logs, metrics, and repeatable incident scenarios across different cloud platforms. Each sample supports local development and includes cloud deployment guidance.
+The [**integrations**](https://github.com/corridora/integrations) repository contains setup scripts and collection guides for existing Node.js/Express, Python/FastAPI, and WordPress/Apache services. Each integration configures OpenTelemetry collection and exports supported signals through a local Collector to Corridora.
 
-| Repository | Application and focus |
-| --- | --- |
-| [sample-gallery](https://github.com/corridora/sample-gallery) | **Orbit & Fern** — A gallery demonstrating browser-to-server tracing, background image metadata jobs, and catalog performance regressions on Cloudflare. |
-| [sample-reviews](https://github.com/corridora/sample-reviews) | **Trace Reviews** — A product review app demonstrating asynchronous moderation, retries, dead-letter queues, and schema regressions on AWS. |
-| [sample-recipes](https://github.com/corridora/sample-recipes) | **The Recipe Table** — A recipe collection demonstrating search, background enrichment, cross-cloud requests, and database performance investigations on Google Cloud. |
-| [sample-fitness](https://github.com/corridora/sample-fitness) | **Stride** — A workout log demonstrating queued weekly summaries, retries, failed-message investigation, and recovery on Azure. |
-| [sample-portfolio](https://github.com/corridora/sample-portfolio) | **Field Notes** — A fictional portfolio app demonstrating valuation requests, database and dependency tracing, and performance regressions on Akamai Cloud. |
-| [sample-tutorials](https://github.com/corridora/sample-tutorials) | **Edge Notes** — A tutorial search and progress app demonstrating edge tracing, caching, and origin performance regressions on Fastly. |
-| [sample-recommendations](https://github.com/corridora/sample-recommendations) | **Signal Lab** — A recommendation playground demonstrating ranking changes, model configuration regressions, and cross-cloud dependencies on Google Cloud. |
+## Instrumented sample applications
+
+These standalone applications use fictional data and repeatable failure scenarios to demonstrate telemetry collection and investigation. Each supports local development and documents its cloud deployment.
+
+- [**Orbit & Fern**](https://github.com/corridora/sample-gallery) — Cloudflare gallery with browser-to-server tracing, queued metadata jobs, and catalog regressions.
+- [**Trace Reviews**](https://github.com/corridora/sample-reviews) — AWS review app with asynchronous moderation, retries, and dead-letter queues.
+- [**The Recipe Table**](https://github.com/corridora/sample-recipes) — Google Cloud recipe app with search, background work, and database investigations.
+- [**Stride**](https://github.com/corridora/sample-fitness) — Azure workout log with queued summaries, failed-message diagnosis, and recovery.
+- [**Field Notes**](https://github.com/corridora/sample-portfolio) — Akamai Cloud portfolio app with fictional valuations, database spans, and dependency tracing.
+- [**Edge Notes**](https://github.com/corridora/sample-tutorials) — Fastly tutorial app with edge caching and origin performance regressions.
+- [**Signal Lab**](https://github.com/corridora/sample-recommendations) — Google Cloud recommendation app with deterministic ranking and model configuration regressions.
 
 [Browse all public repositories](https://github.com/orgs/corridora/repositories?type=public)
